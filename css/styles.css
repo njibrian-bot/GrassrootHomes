@@ -651,8 +651,11 @@ p { font-weight: 300; color: var(--text-muted); font-size: 0.95rem; }
   margin-bottom: 0.2rem;
 }
 .contact-details span { font-size: 0.875rem; color: var(--text-muted); }
+.contact-details a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.contact-details a:hover { color: var(--gold); }
 
 /* Contact Form */
+.form-note { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
 .contact-form {
   display: flex;
   flex-direction: column;

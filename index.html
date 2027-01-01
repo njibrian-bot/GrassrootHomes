@@ -326,7 +326,7 @@
               <span class="icon">&#9993;</span>
               <div>
                 <strong>Email</strong>
-                <span>info@grassroothomes.ca</span>
+                <span><a href="mailto:info@grassroothomes.ca">info@grassroothomes.ca</a></span>
               </div>
             </li>
             <li>
@@ -382,6 +382,7 @@
             <textarea id="message" name="message" placeholder="Describe your vision, timeline, and any specific requirements…"></textarea>
           </div>
           <button type="submit" class="btn btn-solid">Send Enquiry</button>
+          <p class="form-note" id="formNote" role="status">This opens your email app with your enquiry filled in, ready to send.</p>
         </form>
       </div>
     </div>
@@ -438,7 +439,7 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 GrassrootHomes. All rights reserved.</p>
-        <p>Designed with care &mdash; <a href="#contact">info@grassroothomes.ca</a></p>
+        <p>Designed with care &mdash; <a href="mailto:info@grassroothomes.ca">info@grassroothomes.ca</a></p>
       </div>
     </div>
   </footer>
@@ -486,13 +487,28 @@
       });
     });
 
-    // Form submission
+    // Form submission: the site has no mail server, so open the visitor's
+    // email app with the enquiry filled in. They press send themselves.
     function handleSubmit(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      btn.textContent = 'Sent! We\'ll be in touch.';
-      btn.disabled = true;
-      btn.style.opacity = '0.7';
+      const data = new FormData(e.target);
+      const get = key => (data.get(key) || '').trim();
+      const name = get('firstName') + ' ' + get('lastName');
+      const body = [
+        'Name: ' + name,
+        'Email: ' + get('email'),
+        'Phone: ' + (get('phone') || 'Not provided'),
+        'Service: ' + (get('service') || 'Not specified'),
+        'Project location: ' + (get('location') || 'Not specified'),
+        '',
+        get('message')
+      ].join('\n').replace(/\r?\n/g, '\r\n');
+
+      document.getElementById('formNote').textContent =
+        'Press send in your email app to finish. If it didn\'t open, email us at info@grassroothomes.ca.';
+      window.location.href = 'mailto:info@grassroothomes.ca' +
+        '?subject=' + encodeURIComponent('Website enquiry from ' + name) +
+        '&body=' + encodeURIComponent(body);
     }
 
     // Register service worker for PWA / offline support
